@@ -39,19 +39,44 @@ export const settings: Settings = {
   blogDescription: "株式会社SDIのエンジニアが、Web開発、クラウド、AI活用、セキュリティ、開発プロセスに関する技術情報を発信しています。",
 }
 ```
-ハードコーディングをしたくない場合は`.env`に記載してください。
+github上に値を残したくない場合は`.env`に記載してください。
 
 ## 3. 動作確認
 ```
-npm run build
-npm run start
+npm run dev
 ```
 
 # デプロイの方法
 
-## 1. AWS 
-## 2. Vercel
+# 1. AWS 
+
+### コマンドの実行
+```
+npm run build
+
+mkdir infra/aws/terraform.tfvars
+```
+
+terraform.tfvarsに値を設定。
+
+```hcl
+aws_region  = "ap-northeast-1"
+bucket_name = "your-tech-blog-bucket" # backet_nameは全世界で固有のものを設定する必要がある。
+```
+
+### Terraform を適用
+```bash
+cd infra/aws
+terraform init
+terraform apply
+```
+
+## デモサイト
+https://d34szx9079pl5m.cloudfront.net"
 
 
-# デモサイト
+# 3. Vercel
+
+
+## デモサイト
 https://tech-blog-template.vercel.app/
